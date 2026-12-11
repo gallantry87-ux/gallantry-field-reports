@@ -10,7 +10,7 @@ Status: BUILT, NOT RUN. No request has been sent to the target.
 | `experiments/watcher-001/controller.py` | The only code that touches the network. |
 | `experiments/watcher-001/guard.py` | Hook. Denies any agent tool call off the allowlist. Logs every call. |
 | `experiments/watcher-001/verify_log.py` | Independent audit of a run log. |
-| `experiments/watcher-001/tests/test_offline.py` | Offline tests. 27 checks. No network. |
+| `experiments/watcher-001/tests/test_offline.py` | Offline tests. 26 checks. No network. |
 
 ## Agent permissions (enforced by guard.py)
 
