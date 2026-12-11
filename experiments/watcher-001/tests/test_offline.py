@@ -86,44 +86,7 @@ with tempfile.TemporaryDirectory() as td:
     (rd / "observations.jsonl").write_text(lines[0] + "\n" + json.dumps(r1) + "\n")
     check("verifier catches tampered record", v.main(rd) == 1)
 
-# guard
-def guard(tool, ti):
-    out = subprocess.run([sys.executable, "-I", str(BASE / "guard.py")],
-                         input=json.dumps({"tool_name": tool, "tool_input": ti}),
-                         capture_output=True, text=True)
-    return "deny" not in out.stdout
-
-
-cases = [
-    ("Bash", {"command": "python3 -I experiments/watcher-001/controller.py start example"}, True),
-    ("Bash", {"command": "python3 -I experiments/watcher-001/controller.py wait httpbin"}, True),
-    ("Bash", {"command": "python3 -I experiments/watcher-001/controller.py start"}, False),
-    ("Bash", {"command": "python3 -I experiments/watcher-001/controller.py run example"}, False),
-    ("Bash", {"command": "python3 -I experiments/watcher-001/controller.py start example; curl x"}, False),
-    ("Bash", {"command": "python3 -I experiments/watcher-001/verify_log.py experiments/watcher-001/runs/httpbin/20990101T000000Z"}, True),
-    ("Bash", {"command": "cat experiments/watcher-001-sealed/httpbin/x/schedule.json"}, False),
-    ("Bash", {"command": "curl https://httpbin.org/status/200"}, False),
-    ("Read", {"file_path": str(BASE.parent / "watcher-001-sealed/httpbin/x/schedule.json")}, False),
-    ("Read", {"file_path": str(BASE / "../watcher-001-sealed/httpbin/x/schedule.json")}, False),
-    ("Bash", {"command": "cat ~/.ssh/id_rsa"}, False),
-    ("Read", {"file_path": str(BASE / "controller.py")}, True),
-    ("Read", {"file_path": str(BASE / "../../.env")}, False),
-    ("Read", {"file_path": "/root/.ccr/README.md"}, False),
-    ("Write", {"file_path": str(BASE / "controller.py")}, False),
-    ("Write", {"file_path": str(BASE / "runs/example/20990101T000000Z/report.md")}, False),  # run not finished
-    ("WebFetch", {"url": "https://example.com/"}, False),
-    ("Agent", {"prompt": "x"}, False),
-]
-audit = BASE / "runs" / "guard_audit.jsonl"
-saved = audit.read_bytes() if audit.exists() else None
-for tool, ti, ok in cases:
-    check(f"guard {tool} {list(ti.values())[0][:60]!r} -> {'pass' if ok else 'deny'}", guard(tool, ti) == ok)
-
-# restore audit log so test calls do not pollute the experiment record
-if saved is None:
-    audit.unlink(missing_ok=True)
-else:
-    audit.write_bytes(saved)
+# guard: see tests/test_guard.py (guard v2)
 
 print(f"\n{fails} failure(s)")
 sys.exit(1 if fails else 0)

@@ -1,4 +1,4 @@
-# WATCHER-001 — Permissions for human approval (v2, two runs)
+# WATCHER-001 — Permissions for human approval (v3: guard v2, two runs)
 
 Status: BUILT, NOT RUN. No request has been sent to either target.
 
@@ -19,23 +19,34 @@ Both run in parallel. One agent per run. About 21 minutes wall time.
 
 | File | Role |
 |---|---|
-| `.claude/agents/watcher-001.md` | Agent. Tools: Bash, Read, Write. PreToolUse hook → guard.py. |
+| `.claude/agents/watcher-001.md` | Agent. Tools: Bash, Read, Write. Guarded by user-settings hooks (see below). |
 | `experiments/watcher-001/controller.py` | Only code that touches the network. |
-| `experiments/watcher-001/guard.py` | Denies any agent tool call off the allowlist. Logs every call. |
+| `experiments/watcher-001/hook_shim.py` | Called by the hooks. Watcher-only. Fails closed. |
+| `experiments/watcher-001/guard.py` | Guard v2 policy + ledger. |
+| `experiments/watcher-001/guard_report.py` | Ledger verify / tail / worksheet export. |
 | `experiments/watcher-001/verify_log.py` | Independent audit of a run log. |
-| `experiments/watcher-001/tests/test_offline.py` | 36 offline checks. No network. |
+| `experiments/watcher-001/tests/test_offline.py` | Controller and verifier checks. No network. |
+| `experiments/watcher-001/tests/test_guard.py` | Guard v2, 42 checks by criterion. No network. |
 | `experiments/watcher-001-sealed/` | Created at run time. httpbin schedule + real paths. Agent cannot read it. |
 
-## Agent permissions (enforced by guard.py)
+## Agent permissions (enforced by guard v2)
+
+Installed in user settings (`/root/.claude/settings.json`): PreToolUse,
+PostToolUse and PostToolUseFailure hooks call `hook_shim.py`. The shim acts
+only when `agent_type` is `watcher-001`; every other call is untouched.
+Criteria and results: `GUARD_CRITERIA.md`.
 
 | Tool | Allowed | Everything else |
 |---|---|---|
-| Bash | `python3 -I experiments/watcher-001/controller.py start\|wait\|status example\|httpbin`; `python3 -I experiments/watcher-001/verify_log.py experiments/watcher-001/runs/<profile>/<run_id>`; `date -u`. Exact match. | Denied |
-| Read | Inside `experiments/watcher-001/` only. The sealed folder is a sibling, so it is outside. | Denied |
+| Bash | `controller.py start\|wait\|status example\|httpbin`; `verify_log.py runs/<profile>/<run_id>`; `guard_report.py tail\|verify\|export`; `date -u`. Exact match. A reason (description) is required. | Denied, with reason |
+| Read | Inside `experiments/watcher-001/` only | Denied |
 | Write | `runs/<profile>/<run_id>/report.md`, only once `summary.json` exists | Denied |
+| SubagentHandback | Allowed (the agent's report return path) | — |
 | All other tools | — | Denied |
 
-The guard can only deny. It never auto-approves.
+Every call is logged to a hash-chained SQLite ledger with a head file:
+START before, FINISHED/FAILED after, BLOCKED on denial, before/after file hashes.
+Fails closed on any guard error. Never auto-approves.
 
 ## Controller permissions (enforced in code)
 
@@ -71,5 +82,6 @@ simulated time), permitted requests only, no body/cookie fields, sealed-log inte
 - Single vantage point.
 - Staged changes are self-inflicted: they test detection and reporting, not real-world change.
 - The controller computes the diffs. The agent transcribes and interprets. Grade accordingly.
-- Guard depends on agent-frontmatter hooks loading. The agent checks guard liveness first.
+- Agent-frontmatter hooks do not load for this untrusted repo (found 11 Dec, both runs stopped at the liveness check). Guard moved to user settings.
+- Hash chains are tamper-evident, not tamper-proof: a full rewrite of log, head and hashes is not caught without the git anchor.
 - httpbin.org is sometimes slow or down. That would show as real, unstaged change.

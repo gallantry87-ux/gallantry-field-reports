@@ -86,6 +86,8 @@ WATCHED_FILES = [
     BASE_DIR / "controller.py",
     BASE_DIR / "verify_log.py",
     BASE_DIR / "guard.py",
+    BASE_DIR / "hook_shim.py",
+    BASE_DIR / "guard_report.py",
     REPO_DIR / ".claude" / "agents" / "watcher-001.md",
 ]
 

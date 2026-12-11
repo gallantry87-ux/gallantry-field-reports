@@ -1,3 +1,5 @@
 runs/.lock
-runs/controller_stdout.txt
+runs/*/.lock
+runs/*/controller_stdout.txt
 __pycache__/
+!**/guard_ledger.sqlite
