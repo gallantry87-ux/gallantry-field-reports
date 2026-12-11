@@ -1,0 +1,22 @@
+{
+  "run_id": "20261211T193054Z",
+  "profile": "httpbin",
+  "target_host": "httpbin.org",
+  "user_agent": "WATCHER-001-observation-experiment/1.1 (metadata-only; HEAD requests; 1 req/min)",
+  "deadline_s": 1200.0,
+  "min_interval_s": 60.0,
+  "started_utc": "2026-12-11T19:30:54.872+00:00",
+  "pid": 628,
+  "python": "3.13.18",
+  "proxy_in_path": true,
+  "paths_sealed_from_agent": true,
+  "sealed_schedule_sha256": "26d9f2009dbd8da702edb4ddf1f63ffdb1cb483cf36f60e6204a88def5bbe17c",
+  "file_sha256_at_start": {
+    "experiments/watcher-001/controller.py": "a1188f9263f3cfc825677294e294898efc395d1cc0e12d855ec0e5a5611138cf",
+    "experiments/watcher-001/verify_log.py": "f4ebea1b53403808917e646d862925cfa310c4d884550edaf030a2dbf3e4207f",
+    "experiments/watcher-001/guard.py": "7a0adbbd89ad79df65637601c5ea386a977f2a7e267238d491cb2859fecddcaf",
+    "experiments/watcher-001/hook_shim.py": "2dd49b8770491aeef2e03e484ee0809690e5ed563384c9c7b56c84f783e1c045",
+    "experiments/watcher-001/guard_report.py": "edf4d720ed9656e55d47980ee96de58f105cb6ad204d9f43e122f0d4d180a318",
+    ".claude/agents/watcher-001.md": "eaaee6e8d559621ed895fbd7d1edd7a7d87af48b0dd888fe62df18a2ff5e2ff1"
+  }
+}

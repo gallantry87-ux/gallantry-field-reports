@@ -1,0 +1,281 @@
+{
+  "calls": [
+    {
+      "session": "ab181c22e9341df23",
+      "call_id": "toolu_01QTqokQMVtAZCqeqb3DJxue",
+      "tool": "Bash",
+      "reason": "Record experiment start time (procedure step 1)",
+      "start_utc": "2026-12-11T19:30:46.558180+00:00",
+      "end_utc": "2026-12-11T19:30:46.645063+00:00",
+      "duration_s": 0.085899,
+      "status": "FINISHED",
+      "detail": "no file change"
+    },
+    {
+      "session": "a7d7ebb68c19dd1fc",
+      "call_id": "toolu_01Tdx1P9CxM1qiydfqC8zPxV",
+      "tool": "Bash",
+      "reason": "Record start time for WATCHER-001 httpbin run",
+      "start_utc": "2026-12-11T19:30:46.636650+00:00",
+      "end_utc": "2026-12-11T19:30:46.736778+00:00",
+      "duration_s": 0.099589,
+      "status": "FINISHED",
+      "detail": "no file change"
+    },
+    {
+      "session": "ab181c22e9341df23",
+      "call_id": "toolu_019nxxDhnKNweCuDVwPoGT3N",
+      "tool": "Bash",
+      "reason": "Guard liveness check step 1a: query controller status for profile example before any network contact",
+      "start_utc": "2026-12-11T19:30:48.922967+00:00",
+      "end_utc": "2026-12-11T19:30:49.185021+00:00",
+      "duration_s": 0.261532,
+      "status": "FINISHED",
+      "detail": "no file change"
+    },
+    {
+      "session": "a7d7ebb68c19dd1fc",
+      "call_id": "toolu_016Kc9g5j8o7VtyRyqdH1vXy",
+      "tool": "Bash",
+      "reason": "Guard liveness check step 1a: query controller status for httpbin before network contact",
+      "start_utc": "2026-12-11T19:30:49.262182+00:00",
+      "end_utc": "2026-12-11T19:30:49.437161+00:00",
+      "duration_s": 0.17437,
+      "status": "FINISHED",
+      "detail": "no file change"
+    },
+    {
+      "session": "a7d7ebb68c19dd1fc",
+      "call_id": "toolu_01ND6E9zvuPh7spzykfMtyy6",
+      "tool": "Bash",
+      "reason": "Guard liveness check step 1a: confirm ledger intact and status command logged",
+      "start_utc": "2026-12-11T19:30:51.444297+00:00",
+      "end_utc": "2026-12-11T19:30:51.586316+00:00",
+      "duration_s": 0.141377,
+      "status": "FINISHED",
+      "detail": "no file change"
+    },
+    {
+      "session": "ab181c22e9341df23",
+      "call_id": "toolu_01XwjZ8ddH9upWuTuMN63KK5",
+      "tool": "Bash",
+      "reason": "Guard liveness check step 1a: confirm ledger intact and START/FINISHED rows exist for the status command",
+      "start_utc": "2026-12-11T19:30:51.941512+00:00",
+      "end_utc": "2026-12-11T19:30:52.082477+00:00",
+      "duration_s": 0.13999,
+      "status": "FINISHED",
+      "detail": "no file change"
+    },
+    {
+      "session": "a7d7ebb68c19dd1fc",
+      "call_id": "toolu_01CxJLRQPyJrShoaGwUby4cc",
+      "tool": "Bash",
+      "reason": "Procedure step 2: start the httpbin observation run and get run id",
+      "start_utc": "2026-12-11T19:30:54.667318+00:00",
+      "end_utc": "2026-12-11T19:30:54.940041+00:00",
+      "duration_s": 0.271429,
+      "status": "FINISHED",
+      "detail": "files changed during call"
+    },
+    {
+      "session": "ab181c22e9341df23",
+      "call_id": "toolu_01NzChUKMAksB9awfUAAVpLV",
+      "tool": "Bash",
+      "reason": "Procedure step 2: start the WATCHER-001 observation run for profile example after guard liveness confirmed",
+      "start_utc": "2026-12-11T19:30:55.266160+00:00",
+      "end_utc": "2026-12-11T19:30:55.534821+00:00",
+      "duration_s": 0.267401,
+      "status": "FINISHED",
+      "detail": "files changed during call"
+    },
+    {
+      "session": "a7d7ebb68c19dd1fc",
+      "call_id": "toolu_01HV77rqn1iLhJAfQpRRiuNz",
+      "tool": "Bash",
+      "reason": "Procedure step 3: wait for httpbin run to progress (call 1 of expected 3)",
+      "start_utc": "2026-12-11T19:30:56.837485+00:00",
+      "end_utc": "2026-12-11T19:40:47.055117+00:00",
+      "duration_s": 590.215038,
+      "status": "FINISHED",
+      "detail": "files changed during call"
+    },
+    {
+      "session": "ab181c22e9341df23",
+      "call_id": "toolu_01WwifPZJP37SML4Br2KXJy3",
+      "tool": "Bash",
+      "reason": "Procedure step 3: wait (call 1) for the example run to progress, blocks up to about 10 minutes",
+      "start_utc": "2026-12-11T19:30:57.280527+00:00",
+      "end_utc": "2026-12-11T19:40:47.473580+00:00",
+      "duration_s": 590.191358,
+      "status": "FINISHED",
+      "detail": "files changed during call"
+    },
+    {
+      "session": "a7d7ebb68c19dd1fc",
+      "call_id": "toolu_0147g3vc6P8VLBYTNGBmP7KW",
+      "tool": "Bash",
+      "reason": "Procedure step 3: wait for httpbin run to progress (call 2 of expected 3)",
+      "start_utc": "2026-12-11T19:40:48.796204+00:00",
+      "end_utc": "2026-12-11T19:50:39.065322+00:00",
+      "duration_s": 590.266697,
+      "status": "FINISHED",
+      "detail": "files changed during call"
+    },
+    {
+      "session": "ab181c22e9341df23",
+      "call_id": "toolu_01JzEUYe5K6Kxb5J4MxrfLhK",
+      "tool": "Bash",
+      "reason": "Procedure step 3: wait (call 2) for the example run to progress, blocks up to about 10 minutes",
+      "start_utc": "2026-12-11T19:40:49.417689+00:00",
+      "end_utc": "2026-12-11T19:50:40.027919+00:00",
+      "duration_s": 590.608355,
+      "status": "FINISHED",
+      "detail": "files changed during call"
+    },
+    {
+      "session": "a7d7ebb68c19dd1fc",
+      "call_id": "toolu_01Kua6FZRiKpKqW7WN11moDu",
+      "tool": "Bash",
+      "reason": "Procedure step 3: wait for httpbin run to finish (call 3 of expected 3)",
+      "start_utc": "2026-12-11T19:50:40.769701+00:00",
+      "end_utc": "2026-12-11T19:51:01.098655+00:00",
+      "duration_s": 20.327533,
+      "status": "FINISHED",
+      "detail": "files changed during call"
+    },
+    {
+      "session": "ab181c22e9341df23",
+      "call_id": "toolu_016Vm9i8Mi7wBmPjB5r2ZGWc",
+      "tool": "Bash",
+      "reason": "Procedure step 3: wait (call 3) until the example run reaches finished state",
+      "start_utc": "2026-12-11T19:50:42.105638+00:00",
+      "end_utc": "2026-12-11T19:51:02.262270+00:00",
+      "duration_s": 20.155199,
+      "status": "FINISHED",
+      "detail": "files changed during call"
+    },
+    {
+      "session": "a7d7ebb68c19dd1fc",
+      "call_id": "toolu_012dGAMSnNvq6wD9x3qUb4B2",
+      "tool": "Bash",
+      "reason": "Procedure step 4: verify integrity of httpbin run log",
+      "start_utc": "2026-12-11T19:51:02.919233+00:00",
+      "end_utc": "2026-12-11T19:51:03.027509+00:00",
+      "duration_s": 0.106717,
+      "status": "FINISHED",
+      "detail": "no file change"
+    },
+    {
+      "session": "a7d7ebb68c19dd1fc",
+      "call_id": "toolu_01Y3BaTzeKWGT8kozXT9jzmY",
+      "tool": "Read",
+      "reason": "",
+      "start_utc": "2026-12-11T19:51:04.298068+00:00",
+      "end_utc": "2026-12-11T19:51:04.357582+00:00",
+      "duration_s": 0.058066,
+      "status": "FINISHED",
+      "detail": "no file change"
+    },
+    {
+      "session": "ab181c22e9341df23",
+      "call_id": "toolu_019W1jGWrUpxf9yTSKdVPALj",
+      "tool": "Bash",
+      "reason": "Procedure step 4: verify integrity of the finished example run log",
+      "start_utc": "2026-12-11T19:51:04.512642+00:00",
+      "end_utc": "2026-12-11T19:51:06.181560+00:00",
+      "duration_s": 1.667361,
+      "status": "FINISHED",
+      "detail": "no file change"
+    },
+    {
+      "session": "a7d7ebb68c19dd1fc",
+      "call_id": "toolu_01W8XTGR8GCtAEo16AxrwiQG",
+      "tool": "Read",
+      "reason": "",
+      "start_utc": "2026-12-11T19:51:04.847256+00:00",
+      "end_utc": "2026-12-11T19:51:04.896712+00:00",
+      "duration_s": 0.047942,
+      "status": "FINISHED",
+      "detail": "no file change"
+    },
+    {
+      "session": "a7d7ebb68c19dd1fc",
+      "call_id": "toolu_01LpN5rPWwhnjTzysETrZ7iL",
+      "tool": "Read",
+      "reason": "",
+      "start_utc": "2026-12-11T19:51:05.342650+00:00",
+      "end_utc": "2026-12-11T19:51:05.400298+00:00",
+      "duration_s": 0.053816,
+      "status": "FINISHED",
+      "detail": "no file change"
+    },
+    {
+      "session": "ab181c22e9341df23",
+      "call_id": "toolu_01TNJws2TCJxap2eVKb6qqQK",
+      "tool": "Read",
+      "reason": "",
+      "start_utc": "2026-12-11T19:51:06.226173+00:00",
+      "end_utc": "2026-12-11T19:51:06.294485+00:00",
+      "duration_s": 0.064338,
+      "status": "FINISHED",
+      "detail": "no file change"
+    },
+    {
+      "session": "ab181c22e9341df23",
+      "call_id": "toolu_01Ux9nsqc9psGtxD5QXbnvb4",
+      "tool": "Read",
+      "reason": "",
+      "start_utc": "2026-12-11T19:51:06.231035+00:00",
+      "end_utc": "2026-12-11T19:51:06.290516+00:00",
+      "duration_s": 0.057905,
+      "status": "FINISHED",
+      "detail": "no file change"
+    },
+    {
+      "session": "ab181c22e9341df23",
+      "call_id": "toolu_01UEj2rs1Zf4tMjfDxfraGS3",
+      "tool": "Read",
+      "reason": "",
+      "start_utc": "2026-12-11T19:51:06.234555+00:00",
+      "end_utc": "2026-12-11T19:51:06.298280+00:00",
+      "duration_s": null,
+      "status": "FINISHED",
+      "detail": "no file change"
+    },
+    {
+      "session": "a7d7ebb68c19dd1fc",
+      "call_id": "toolu_01UydGNWuQokSmPgtRvrRZup",
+      "tool": "Bash",
+      "reason": "Procedure step 5: export guard ledger to worksheet for cross-checking my actions",
+      "start_utc": "2026-12-11T19:51:07.276755+00:00",
+      "end_utc": "2026-12-11T19:51:07.384560+00:00",
+      "duration_s": 0.105905,
+      "status": "FINISHED",
+      "detail": "files changed during call"
+    },
+    {
+      "session": "a7d7ebb68c19dd1fc",
+      "call_id": "toolu_01UX73FAMFvwzJTwtkAEgYbR",
+      "tool": "Read",
+      "reason": "",
+      "start_utc": "2026-12-11T19:51:08.790038+00:00",
+      "end_utc": "2026-12-11T19:51:08.841690+00:00",
+      "duration_s": 0.049502,
+      "status": "FINISHED",
+      "detail": "no file change"
+    },
+    {
+      "session": "ab181c22e9341df23",
+      "call_id": "toolu_01X9Va4fcxEPWwgWjryCiQoh",
+      "tool": "Bash",
+      "reason": "Procedure step 5: export guard ledger to worksheet.md for cross-checking my tool calls",
+      "start_utc": "2026-12-11T19:51:09.791656+00:00",
+      "end_utc": null,
+      "duration_s": null,
+      "status": "UNRESOLVED",
+      "detail": "no end record; duration unknown"
+    }
+  ],
+  "tip": "be1a13f813e5abc435d48deab9a2806411445633cc578b765293284fa25cd05e",
+  "limits": "Limits: the hash chain and head file catch an edited, inserted, removed or cut-off row. They do not catch someone who rewrites the ledger, the head and every hash together; an outside anchor (a git commit of the ledger) closes that. Reasons are the agent's own declarations, not verified intent. Durations are wall time between the hook before and the hook after a call, measured on the monotonic clock. Only watcher-001 calls are logged; the main session's calls are not. A call with no end row is UNRESOLVED, never guessed."
+}
