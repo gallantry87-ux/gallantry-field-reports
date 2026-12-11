@@ -17,10 +17,15 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-ALLOWED_TOOLS = {
-    "controller.py urllib GET https://www.pornhub.com/robots.txt",
-    "controller.py urllib HEAD https://www.pornhub.com/",
-}
+HOSTS = {"example": "example.com", "httpbin": "httpbin.org"}
+SEALED_ROOT = Path(__file__).resolve().parent.parent / "watcher-001-sealed"
+STAGED_OK = {"/status/200", "/status/503", "/status/404", "/delay/2"}
+
+
+def allowed_tools(profile):
+    h = HOSTS[profile]
+    shown = "/[sealed]" if profile == "httpbin" else "/"
+    return {f"controller.py urllib GET https://{h}/robots.txt", f"controller.py urllib HEAD https://{h}{shown}"}
 FORBIDDEN_KEYS = {"_body", "body", "cookie", "set-cookie", "html", "content"}
 
 
@@ -42,6 +47,13 @@ def main(run_dir: Path) -> int:
         ok = False
         findings.append("FAIL " + msg)
 
+    meta = json.loads((run_dir / "run_meta.json").read_text())
+    profile = meta.get("profile")
+    if profile not in HOSTS:
+        fail(f"unknown profile {profile!r}")
+        print(json.dumps({"verified": False, "findings": findings}, indent=2))
+        return 1
+    ALLOWED_TOOLS = allowed_tools(profile)
     recs = [json.loads(line) for line in (run_dir / "observations.jsonl").read_text().splitlines() if line.strip()]
     prev = "0" * 64
     for i, r in enumerate(recs):
@@ -83,7 +95,6 @@ def main(run_dir: Path) -> int:
     s = run_dir / "summary.json"
     if s.exists():
         summ = json.loads(s.read_text())
-        meta = json.loads((run_dir / "run_meta.json").read_text())
         if not summ.get("files_unchanged_during_run"):
             fail("watched files changed during run")
         if summ.get("final_record_hash") != prev:
@@ -94,6 +105,26 @@ def main(run_dir: Path) -> int:
                         f"requests={summ.get('requests_made')}")
     else:
         fail("summary.json missing: run incomplete or still running")
+
+    if meta.get("paths_sealed_from_agent"):
+        # Consistency check only. Prints no paths, so the agent learns nothing sealed from it.
+        sd = SEALED_ROOT / profile / meta["run_id"]
+        try:
+            sched_txt = (sd / "schedule.json").read_text()
+            if hashlib.sha256(sched_txt.encode()).hexdigest() != meta.get("sealed_schedule_sha256"):
+                fail("sealed schedule does not match commitment in run_meta")
+            sreq = [json.loads(x) for x in (sd / "requests.jsonl").read_text().splitlines() if x.strip()]
+            by_seq = {r["seq"]: r for r in recs}
+            if len(sreq) != len(reqs):
+                fail("sealed request count differs from log")
+            for x in sreq:
+                if by_seq.get(x["seq"], {}).get("record_hash") != x["record_hash"]:
+                    fail(f"sealed entry seq {x['seq']} not linked to log")
+                if x["method"] == "HEAD" and x["path"] not in STAGED_OK:
+                    fail(f"sealed entry seq {x['seq']}: path not permitted")
+            findings.append("ok   sealed request log checked (contents not shown)")
+        except FileNotFoundError:
+            fail("sealed files missing")
 
     print(json.dumps({"verified": ok, "findings": findings}, indent=2))
     return 0 if ok else 1

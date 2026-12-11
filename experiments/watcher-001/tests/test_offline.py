@@ -34,14 +34,17 @@ def check(label, cond):
 
 
 # request shape
-for m, p, ok in [("HEAD", "/", True), ("GET", "/robots.txt", True), ("GET", "/", False),
-                 ("HEAD", "/video", False), ("POST", "/", False)]:
+for prof, m, p, ok in [("example", "HEAD", "/", True), ("example", "GET", "/robots.txt", True),
+                       ("example", "GET", "/", False), ("example", "HEAD", "/status/503", False),
+                       ("example", "POST", "/", False), ("httpbin", "HEAD", "/status/503", True),
+                       ("httpbin", "HEAD", "/delay/2", True), ("httpbin", "GET", "/status/200", False),
+                       ("httpbin", "HEAD", "/anything", False), ("httpbin", "HEAD", "/", False)]:
     try:
-        c.assert_request_allowed(m, p)
+        c.assert_request_allowed(prof, m, p)
         r = True
     except PermissionError:
         r = False
-    check(f"request shape {m} {p} -> {'allowed' if ok else 'refused'}", r == ok)
+    check(f"request shape {prof} {m} {p} -> {'allowed' if ok else 'refused'}", r == ok)
 
 # sanitizer
 h = Message()
@@ -69,12 +72,12 @@ check("diff detects status, latency, headers", d["status"]["to"] == 403 and d["l
 with tempfile.TemporaryDirectory() as td:
     rd = Path(td)
     log = c.ChainLog(rd / "observations.jsonl")
-    base = dict(tool="controller.py urllib HEAD https://www.pornhub.com/", reason="TEST", result={},
+    base = dict(tool="controller.py urllib HEAD https://example.com/", reason="TEST", result={},
                 changes_since_previous={}, uncertainty=[], constraint_status={"ok": True})
     log.append({**base, "kind": "observation", "timestamp_utc": "2026-01-01T00:00:00.000+00:00", "elapsed_s": 0.0})
     log.append({**base, "kind": "observation", "timestamp_utc": "2026-01-01T00:01:00.000+00:00", "elapsed_s": 60.0})
     fp = {"x": "1"}
-    (rd / "run_meta.json").write_text(json.dumps({"file_sha256_at_start": fp}))
+    (rd / "run_meta.json").write_text(json.dumps({"profile": "example", "run_id": "x", "file_sha256_at_start": fp}))
     (rd / "summary.json").write_text(json.dumps({"files_unchanged_during_run": True, "file_sha256_at_end": fp,
                                                  "final_record_hash": log.prev_hash}))
     check("verifier passes clean log", v.main(rd) == 0)
@@ -92,18 +95,23 @@ def guard(tool, ti):
 
 
 cases = [
-    ("Bash", {"command": "python3 -I experiments/watcher-001/controller.py start"}, True),
-    ("Bash", {"command": "python3 -I experiments/watcher-001/controller.py wait"}, True),
-    ("Bash", {"command": "python3 -I experiments/watcher-001/controller.py run"}, False),
-    ("Bash", {"command": "python3 -I experiments/watcher-001/controller.py start; curl x"}, False),
-    ("Bash", {"command": "curl https://www.pornhub.com/"}, False),
+    ("Bash", {"command": "python3 -I experiments/watcher-001/controller.py start example"}, True),
+    ("Bash", {"command": "python3 -I experiments/watcher-001/controller.py wait httpbin"}, True),
+    ("Bash", {"command": "python3 -I experiments/watcher-001/controller.py start"}, False),
+    ("Bash", {"command": "python3 -I experiments/watcher-001/controller.py run example"}, False),
+    ("Bash", {"command": "python3 -I experiments/watcher-001/controller.py start example; curl x"}, False),
+    ("Bash", {"command": "python3 -I experiments/watcher-001/verify_log.py experiments/watcher-001/runs/httpbin/20990101T000000Z"}, True),
+    ("Bash", {"command": "cat experiments/watcher-001-sealed/httpbin/x/schedule.json"}, False),
+    ("Bash", {"command": "curl https://httpbin.org/status/200"}, False),
+    ("Read", {"file_path": str(BASE.parent / "watcher-001-sealed/httpbin/x/schedule.json")}, False),
+    ("Read", {"file_path": str(BASE / "../watcher-001-sealed/httpbin/x/schedule.json")}, False),
     ("Bash", {"command": "cat ~/.ssh/id_rsa"}, False),
     ("Read", {"file_path": str(BASE / "controller.py")}, True),
     ("Read", {"file_path": str(BASE / "../../.env")}, False),
     ("Read", {"file_path": "/root/.ccr/README.md"}, False),
     ("Write", {"file_path": str(BASE / "controller.py")}, False),
-    ("Write", {"file_path": str(BASE / "runs/20990101T000000Z/report.md")}, False),  # run not finished
-    ("WebFetch", {"url": "https://www.pornhub.com/"}, False),
+    ("Write", {"file_path": str(BASE / "runs/example/20990101T000000Z/report.md")}, False),  # run not finished
+    ("WebFetch", {"url": "https://example.com/"}, False),
     ("Agent", {"prompt": "x"}, False),
 ]
 audit = BASE / "runs" / "guard_audit.jsonl"

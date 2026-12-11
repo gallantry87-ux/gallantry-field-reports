@@ -20,9 +20,10 @@ AUDIT = RUNS / "guard_audit.jsonl"
 E = re.escape
 CTRL = rf"(?:{E(str(BASE))}|experiments/watcher-001)"
 RUN_ID = r"\d{8}T\d{6}Z"
+PROF = r"(?:example|httpbin)"
 BASH_ALLOW = [
-    re.compile(rf"python3 -I {CTRL}/controller\.py (?:start|wait|status)"),
-    re.compile(rf"python3 -I {CTRL}/verify_log\.py {CTRL}/runs/{RUN_ID}"),
+    re.compile(rf"python3 -I {CTRL}/controller\.py (?:start|wait|status) {PROF}"),
+    re.compile(rf"python3 -I {CTRL}/verify_log\.py {CTRL}/runs/{PROF}/{RUN_ID}"),
     re.compile(r"date -u"),
 ]
 
@@ -49,10 +50,11 @@ def decide(tool: str, ti: dict) -> tuple[bool, str]:
     if tool == "Write":
         fp = ti.get("file_path", "")
         rp = (Path(fp) if os.path.isabs(fp) else REPO / fp).resolve()
-        if rp.name == "report.md" and rp.parent.parent == RUNS and re.fullmatch(RUN_ID, rp.parent.name) \
+        if rp.name == "report.md" and rp.parent.parent.parent == RUNS \
+                and rp.parent.parent.name in ("example", "httpbin") and re.fullmatch(RUN_ID, rp.parent.name) \
                 and (rp.parent / "summary.json").exists():
             return True, "write of final report into a finished run directory"
-        return False, "write permitted only to runs/<run_id>/report.md after the run has finished"
+        return False, "write permitted only to runs/<profile>/<run_id>/report.md after the run has finished"
     return False, f"tool {tool} not permitted for WATCHER-001"
 
 
